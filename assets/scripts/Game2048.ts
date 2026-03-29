@@ -1,4 +1,5 @@
 import { _decorator, Component, Node, instantiate, Prefab, input, Input, EventKeyboard, KeyCode, Label } from 'cc';
+import { EventTouch, Vec2 } from 'cc';
 import { Tile } from './Tile';
 const { ccclass, property } = _decorator;
 
@@ -18,10 +19,11 @@ export class Game2048 extends Component {
 
     private grid: number[][] = [];
     private size = 4;
-    private tileSize = 80;
-    private gap = 10;
+    private tileSize = 200;
+    private gap = 30;
     private score = 0;
     private canMove = true;
+     private startTouchPos: Vec2 = Vec2.ZERO;
 
     onLoad() {
         this.initGrid();
@@ -30,6 +32,8 @@ export class Game2048 extends Component {
         this.refreshTiles();
 
         input.on(Input.EventType.KEY_DOWN, this.onKey, this);
+        input.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
+        input.on(Input.EventType.TOUCH_END, this.onTouchEnd, this);
     }
 
     initGrid() {
@@ -50,6 +54,35 @@ export class Game2048 extends Component {
         if (e.keyCode === KeyCode.ARROW_UP) moved = this.up();
         if (e.keyCode === KeyCode.ARROW_DOWN) moved = this.down();
 
+        if (moved) {
+            this.addRandom();
+            this.refreshTiles();
+            this.checkWin();
+            this.checkGameOver();
+        }
+    }
+
+        // 触摸开始
+    private onTouchStart(event: EventTouch) {
+        this.startTouchPos = event.getLocation();
+    }
+
+    // 触摸结束（判断滑动方向）
+    private onTouchEnd(event: EventTouch) {
+        
+        if (!this.canMove) return;
+        const endPos = event.getLocation();
+        const deltaX = endPos.x - this.startTouchPos.x;
+        const deltaY = endPos.y - this.startTouchPos.y;
+        let moved = false;
+        // 判断滑动方向（优先级：上下>左右，避免斜滑）
+        if (Math.abs(deltaY) > Math.abs(deltaX)) {
+            if (deltaY > 50) moved=this.up(); // 上滑
+            else if (deltaY < -50) moved=this.down(); // 下滑
+        } else {
+            if (deltaX > 50) moved=this.right(); // 右滑
+            else if (deltaX < -50) moved=this.left(); // 左滑
+        }
         if (moved) {
             this.addRandom();
             this.refreshTiles();
@@ -178,11 +211,21 @@ export class Game2048 extends Component {
 
     // 关键修复：方块排列正确
     refreshTiles() {
-        this.board.destroyAllChildren();
+    
+        // this.board.destroyAllChildren();
+
+        for (let i = this.board.children.length - 1; i >= 0; i--) {
+            const child = this.board.children[i];
+            // 假设数字块节点名字包含 "Tile" 或 "Cell"
+            if (child.name.includes("Tile")) { 
+                child.destroy();
+            }
+        }
+        
         this.scoreLabel.string = 'score: ' + this.score;
 
-        let startX = -150;
-        let startY = 150;
+        let startX = -350;
+        let startY = 350;
 
         for (let y = 0; y < 4; y++) {
             for (let x = 0; x < 4; x++) {
