@@ -20,7 +20,7 @@ export class Game2048 extends Component {
     private grid: number[][] = [];
     private size = 4;
     private tileSize = 200;
-    private gap = 30;
+    private gap = 20;
     private score = 0;
     private canMove = true;
      private startTouchPos: Vec2 = Vec2.ZERO;
@@ -224,13 +224,13 @@ export class Game2048 extends Component {
         
         this.scoreLabel.string = 'score: ' + this.score;
 
-        let startX = -350;
-        let startY = 350;
+        let startX = -330;
+        let startY = 330;
 
         for (let y = 0; y < 4; y++) {
             for (let x = 0; x < 4; x++) {
                 let v = this.grid[y][x];
-                if (v === 0) continue;
+                // if (v === 0) continue;
 
                 let node = instantiate(this.tilePrefab);
                 node.parent = this.board;

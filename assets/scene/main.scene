@@ -175,7 +175,7 @@
     "_priority": 0,
     "_fov": 45,
     "_fovAxis": 0,
-    "_orthoHeight": 640,
+    "_orthoHeight": 413.09090909090907,
     "_near": 0,
     "_far": 1000,
     "_color": {
@@ -399,9 +399,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 85,
-      "g": 85,
-      "b": 85,
+      "r": 173,
+      "g": 162,
+      "b": 151,
       "a": 255
     },
     "_spriteFrame": {
@@ -435,8 +435,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 890,
-      "height": 890
+      "width": 900,
+      "height": 900
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -538,7 +538,7 @@
     "_string": "",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 70,
+    "_actualFontSize": 72.1875,
     "_fontSize": 70,
     "_fontFamily": "Arial",
     "_lineHeight": 80,
@@ -670,7 +670,7 @@
     "_string": "",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 70,
+    "_actualFontSize": 72.1875,
     "_fontSize": 70,
     "_fontFamily": "Arial",
     "_lineHeight": 80,
@@ -721,8 +721,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 890,
-      "height": 890
+      "width": 900,
+      "height": 900
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",

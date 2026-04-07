@@ -22,6 +22,7 @@ export class Tile extends Component {
     private updateColor() {
         let color = Color.WHITE.clone();
         switch (this._value) {
+            case 0:    color.set(185,173,161); break;
             case 2:    color.set(238, 228, 218); break;
             case 4:    color.set(237, 224, 200); break;
             case 8:    color.set(242, 177, 121); break;
